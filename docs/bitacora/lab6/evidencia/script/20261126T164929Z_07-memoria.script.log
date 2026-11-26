@@ -1,0 +1,84 @@
+== EVIDENCIA alumno=E088 hora=2026-11-26T16:49:30Z origen=07-memoria
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-11-26T16:26:48 scn=5264401
+SP2-0310: unable to open file "scripts/ops/marca.sql"
+Help: https://docs.oracle.com/error-help/db/sp2-0310/
+SP2-0310: unable to open file "scripts/ops/cabecera.sql"
+Help: https://docs.oracle.com/error-help/db/sp2-0310/
+Enter value for marca: SP2-0768: Illegal SPOOL command
+Help: https://docs.oracle.com/error-help/db/sp2-0768/
+Usage: SPOOL { <file> | OFF | OUT }
+where <file> is file_name[.ext] [CRE[ATE]|REP[LACE]|APP[END]]
+Enter value for cab2: SET TERMOUT OFF
+SP2-0158: unknown SET option "SQLFORMAT"
+Help: https://docs.oracle.com/error-help/db/sp2-0158/
+== 1. La SGA por componentes (V$SGAINFO) ==
+
+NAME					   MB RES
+---------------------------------- ---------- ---
+Maximum SGA Size			 1529 No
+Buffer Cache Size			 1088 Yes
+Shared Pool Size			  400 Yes
+Startup overhead in Shared Pool 	  224 No
+Shared IO Pool Size			   80 Yes
+Free SGA Memory Available		   16
+Large Pool Size 			   16 Yes
+Granule Size				   16 No
+Fixed SGA Size				    5 No
+Redo Buffers				    4 No
+Data Transfer Cache Size		    0 Yes
+Java Pool Size				    0 Yes
+Vector Memory Area Size 		    0 No
+In-Memory Area Size			    0 No
+Streams Pool Size			    0 Yes
+== 2. Componentes dinámicos: entre qué tamaños se han movido desde el arranque (ASMM) ==
+
+COMPONENT		ACTUAL_MB     MIN_MB	 MAX_MB  FIJADO_MB LAST_OPER_TYP
+---------------------- ---------- ---------- ---------- ---------- -------------
+DEFAULT buffer cache	     1008	1008	   1008 	 0 INITIALIZING
+shared pool		      400	 400	    400 	 0 STATIC
+Shared IO Pool		       80	  80	     80 	80 STATIC
+large pool		       16	  16	     16 	 0 STATIC
+
+MOVIMIENTOS_GROW_SHRINK
+-----------------------
+		      0
+== 3. La PGA de la instancia (V$PGASTAT) ==
+
+NAME					VALOR UNIDAD
+---------------------------------- ---------- ------------
+aggregate PGA target parameter		  512 MB
+aggregate PGA auto target		  182 MB
+total PGA inuse 			  312 MB
+total PGA allocated			  392 MB
+maximum PGA allocated			  540 MB
+over allocation count			    0
+cache hit percentage			  100 percent
+== 4. Qué procesos consumen más PGA ahora ==
+
+PNAME  SPID			    PGA_MB
+------ ------------------------ ----------
+J000   1897			      18.8
+MMON   114			      14.7
+ARC0   185			      12.5
+ARC2   189			      12.5
+ARC1   187			      12.4
+== 5. Antes de cambiar la memoria, pregunta a los advisors (factor 1 = tamaño actual) ==
+
+    SGA_MB     FACTOR ESTD_DB_TIME_FACTOR ESTD_PHYSICAL_READS
+---------- ---------- ------------------- -------------------
+       768	   .5			1		24394
+      1152	  .75			1		23944
+      1536	    1			1		23944
+      1920	 1.25			1		23944
+      2304	  1.5			1		23944
+      2688	 1.75			1		23944
+      3072	    2			1		23944
+
+    PGA_MB     FACTOR	 HIT_PCT  OVERALLOC
+---------- ---------- ---------- ----------
+       128	  .25	      90	  5
+       256	   .5	      90	  5
+       384	  .75	     100	  0
+       512	    1	     100	  0
+      1024	    2	     100	  0
+not spooling currently

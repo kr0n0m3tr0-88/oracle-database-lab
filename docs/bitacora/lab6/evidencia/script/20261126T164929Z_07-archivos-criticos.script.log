@@ -1,0 +1,52 @@
+== EVIDENCIA alumno=E088 hora=2026-11-26T16:49:29Z origen=07-archivos-criticos
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-11-26T16:26:48 scn=5264399
+SP2-0310: unable to open file "scripts/ops/marca.sql"
+Help: https://docs.oracle.com/error-help/db/sp2-0310/
+SP2-0310: unable to open file "scripts/ops/cabecera.sql"
+Help: https://docs.oracle.com/error-help/db/sp2-0310/
+Enter value for marca: SP2-0768: Illegal SPOOL command
+Help: https://docs.oracle.com/error-help/db/sp2-0768/
+Usage: SPOOL { <file> | OFF | OUT }
+where <file> is file_name[.ext] [CRE[ATE]|REP[LACE]|APP[END]]
+Enter value for cab2: SET TERMOUT OFF
+SP2-0158: unknown SET option "SQLFORMAT"
+Help: https://docs.oracle.com/error-help/db/sp2-0158/
+== 1. Control files (Lab 5, Parte J: tres copias) ==
+
+ARCHIVO 	     DONDE							    STATUS
+-------------------- -------------------------------------------------------------- -------
+control file	     /opt/oracle/oradata/FREE/control01.ctl
+control file	     /opt/oracle/oradata/FREE/control02.ctl
+control file	     /opt/oracle/oradata/FREE/control03.ctl
+== 2. Redo en línea: grupos y miembros (Lab 5, Parte K: dos miembros por grupo) ==
+
+    GROUP#  SEQUENCE#	      MB    MEMBERS STATUS	     ARC MEMBER
+---------- ---------- ---------- ---------- ---------------- --- --------------------------------------------
+	 1	   22	     200	  2 CURRENT	     NO  /opt/oracle/oradata/FREE/redo01.log
+	 1	   22	     200	  2 CURRENT	     NO  /opt/oracle/oradata/FREE/redo01b.log
+	 2	   20	     200	  2 INACTIVE	     YES /opt/oracle/oradata/FREE/redo02.log
+	 2	   20	     200	  2 INACTIVE	     YES /opt/oracle/oradata/FREE/redo02b.log
+	 3	   21	     200	  2 INACTIVE	     YES /opt/oracle/oradata/FREE/redo03.log
+	 3	   21	     200	  2 INACTIVE	     YES /opt/oracle/oradata/FREE/redo03b.log
+== 3. SPFILE, password file y redo archivado ==
+
+ARCHIVO 	     DONDE
+-------------------- --------------------------------------------------------------
+spfile		     /opt/oracle/product/26ai/dbhomeFree/dbs/spfileFREE.ora
+password file	     /opt/oracle/product/26ai/dbhomeFree/dbs/orapwFREE
+FRA		     /opt/oracle/oradata/fra (113 de 4096 MB)
+
+LOG_MODE     ARCHIVADOS_EN_DISCO
+------------ -------------------
+ARCHIVELOG		      21
+== 4. ¿Hay copia RMAN reciente? (la del simulacro D del Lab 5) ==
+
+ULTIMA_PIEZA_RMA     PIEZAS
+---------------- ----------
+2026-11-26 16:32	  7
+== 5. ¿Quién puede conectarse como SYS* por el password file? ==
+
+USERNAME     SYSDB SYSOP SYSBA SYSDG SYSKM ACCOUNT_STATUS
+------------ ----- ----- ----- ----- ----- ------------------------------
+SYS	     TRUE  TRUE  FALSE FALSE FALSE OPEN
+not spooling currently
