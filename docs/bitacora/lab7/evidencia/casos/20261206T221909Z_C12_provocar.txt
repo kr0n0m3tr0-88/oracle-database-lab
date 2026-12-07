@@ -1,0 +1,36 @@
+== EVIDENCIA alumno=E088 hora=2026-12-06T22:19:09Z origen=t6/C12_provocar
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-12-06T18:04:40 scn=8423303
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF SERVEROUTPUT OFF
+
+PL/SQL procedure successfully completed.
+
+Table created.
+
+100 rows created.
+
+Commit complete.
+
+PL/SQL procedure successfully completed.
+
+== La carga nocturna: 200 000 líneas de carrito más (sin recoger estadísticas al final) ==
+
+200000 rows created.
+
+Commit complete.
+
+== A primera hora: el informe de conversión ==
+(la herramienta de informes abre su sesión con optimizer_adaptive_plans = FALSE, como pide su proveedor)
+
+Session altered.
+
+RESULTADO
+--------------------------------------------------------------------------------------------------------------
+Informe ejecutado en 206 ms con 212399 lecturas lógicas
+
+1 row selected.
+

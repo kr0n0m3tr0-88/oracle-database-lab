@@ -1,0 +1,14 @@
+== EVIDENCIA alumno=E088 hora=2026-12-06T22:07:30Z origen=t6/C08_validar
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-12-06T18:04:40 scn=8420154
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF FEEDBACK OFF
+
+RESULTADO
+--------------------------------------------------------------------------------------------------------------
+OK    Existe el grupo de columnas (CIUDAD, COMUNIDAD) en T6.CLIENTE
+OK    La estimación de clientes es ahora 50 (reales: 56)
+OK    Antes, la estimación era 3 (el error que había que encontrar)
