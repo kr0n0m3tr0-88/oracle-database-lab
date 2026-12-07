@@ -1,0 +1,84 @@
+== EVIDENCIA alumno=E088 hora=2026-12-07T01:54:31Z origen=t6/C17_diagnosticar
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-12-06T18:04:40 scn=8448628
+
+==================== 1 · ASH: muestras de la web en los últimos 10 minutos, por acción, SQL y evento ====================
+[DBA] 
+[DBA] SYS> ALTER SESSION SET CONTAINER = FREEPDB1;
+[DBA] 
+[DBA] Session altered.
+[DBA] 
+[DBA] SYS> SET ECHO OFF
+[DBA] 
+[DBA] ACTION     SQL_ID        EVENTO                     MUESTRAS
+[DBA] ---------- ------------- ------------------------ ----------
+[DBA] C17_V1     0dbx7196jdajy ON CPU                          206
+[DBA] C17_V1     4hyvggxmf6usw resmgr:cpu quantum               64
+[DBA] C17_V1     0dbx7196jdajy resmgr:cpu quantum               37
+[DBA] C17_V1                   log file sync                     3
+[DBA] C17_V1     b881wb311grva resmgr:cpu quantum                3
+[DBA] 
+[DBA] 5 rows selected.
+[DBA] 
+
+==================== 2 · AWR: las sentencias con más tiempo en el intervalo 20 → 21 (deltas) ====================
+[DBA] 
+[DBA] SYS> ALTER SESSION SET CONTAINER = FREEPDB1;
+[DBA] 
+[DBA] Session altered.
+[DBA] 
+[DBA] SYS> SET ECHO OFF
+[DBA] 
+[DBA] SQL_ID         PLAN_HASH       EJEC        SEG  GETS_EJEC TEXTO
+[DBA] ------------- ---------- ---------- ---------- ---------- ------------------------------------------
+[DBA] 4hyvggxmf6usw          0          2      303.3    7245034 DECLARE fin TIMESTAMP := SYSTIMESTAMP + NU
+[DBA] 0dbx7196jdajy 2571571058       2731      234.9       5134 SELECT /*+ t6_cp_v1 */ COUNT(*), SUM(IMPOR
+[DBA] b881wb311grva          0       2733        2.6          1 INSERT INTO T6.APP_LOG (ETQ, MS) VALUES (:
+[DBA] f3ww8rgva3hrs  477378112        971         .8          4 update /* KSXM:FLUSH COL */ sys.col_usage$
+[DBA] 
+[DBA] 4 rows selected.
+[DBA] 
+
+==================== 3 · ADDM del intervalo 20 → 21 (solo los hallazgos y las recomendaciones) ====================
+[DBA] Total database time was 308 seconds.
+[DBA] The average number of active sessions was 2.51.
+[DBA] Summary of Findings
+[DBA] 1  Top SQL Statements               2.08 | 82.76         1
+[DBA] 2  Resource Manager CPU Throttling  .82 | 32.89          2
+[DBA] Finding 1: Top SQL Statements
+[DBA] Impact is 2.08 active sessions, 82.76% of total activity.
+[DBA]    Recommendation 1: SQL Tuning
+[DBA]       Run SQL Tuning Advisor on the SELECT statement with SQL_ID
+[DBA]       SQL statement with SQL_ID "0dbx7196jdajy" was executed 2731 times and
+[DBA] Finding 2: Resource Manager CPU Throttling
+[DBA] Impact is .82 active sessions, 32.89% of total activity.
+[DBA]    Recommendation 1: Database Configuration
+[DBA]    Recommendation 2: Database Configuration
+[DBA]       Impact is .82 active sessions, 32.89% of total activity.
+
+==================== 4 · El plan REAL del SQL que señalan ASH, AWR y ADDM: mira los predicados ====================
+[DBA] 
+[DBA] SYS> ALTER SESSION SET CONTAINER = FREEPDB1;
+[DBA] 
+[DBA] Session altered.
+[DBA] 
+[DBA] SYS> SET SERVEROUTPUT OFF LINESIZE 160
+[DBA] SYS> SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(
+[DBA]   2    (SELECT sql_id FROM v$sql WHERE sql_text LIKE 'SELECT /*+ t6_cp_v1 */%' AND ROWNUM = 1), NULL, 'TYPICAL -BYTES -NOTE -HINT_REPORT'));
+[DBA] 
+[DBA] PLAN_TABLE_OUTPUT
+[DBA] ------------------------------------------------------------------------------------------------------------------------------------------------------
+[DBA] SQL_ID  5qgz1p0cut7mx, child number 0
+[DBA] 
+[DBA] BEGIN DBMS_OUTPUT.DISABLE; END;
+[DBA] 
+[DBA] NOTE: cannot fetch plan for SQL_ID: 5qgz1p0cut7mx, CHILD_NUMBER: 0
+[DBA]       Please verify value of SQL_ID and CHILD_NUMBER;
+[DBA]       It could also be that the plan is no longer in cursor cache (check v$sql_plan)
+[DBA] 
+[DBA] 8 rows selected.
+[DBA] 
+[DBA] SYS> EXIT
+
+-- Lectura: TABLE ACCESS FULL con filter(TO_NUMBER("CODIGO_POSTAL")=:B1). La V1 pasa un NUMBER contra una columna
+
+-- VARCHAR2: Oracle convierte la COLUMNA en cada fila y el índice IX_T6_PED_CP no se puede usar (como en C07).

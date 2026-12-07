@@ -1,0 +1,18 @@
+== EVIDENCIA alumno=E088 hora=2026-12-06T21:11:48Z origen=t6/C04_entender
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-12-06T18:04:40 scn=8414375
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF
+== Lo que costó el informe ==
+
+MODO                FILAS         MS TEMP_ESCRITOS MB_TEMP
+-------------- ---------- ---------- ------------- -------
+LEGADO            1000000       3750          5456    42.6
+
+1 row selected.
+
+-- Lectura: escribió en TEMP (disco) para ORDENAR. Una ordenación es bloqueante: hasta tener la última fila
+-- no puede devolver la primera. Si no cabe en memoria, va a disco y vuelve a leerla.

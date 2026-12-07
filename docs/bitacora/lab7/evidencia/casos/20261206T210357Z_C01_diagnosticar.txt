@@ -1,0 +1,37 @@
+== EVIDENCIA alumno=E088 hora=2026-12-06T21:03:57Z origen=t6/C01_diagnosticar
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-12-06T18:04:40 scn=8413638
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF
+== 1 · Capacidad: CPU que puede usar la instancia ==
+
+CPU_COUNT
+---------
+2
+
+1 row selected.
+
+== 2 · AAS de cada tanda = muestras de ASH / segundos de la tanda (1 muestra ≈ 1 s de una sesión activa) ==
+
+ETQ          SESIONES   MUESTRAS        AAS     EN_CPU  ESPERANDO
+---------- ---------- ---------- ---------- ---------- ----------
+C01_N1              1         18         .9         18          0
+C01_N8              8        316        7.6         72        244
+
+2 rows selected.
+
+== 3 · En qué esperaban las sesiones de la hora punta ==
+
+ETQ        EVENTO                           MUESTRAS        PCT
+---------- ------------------------------ ---------- ----------
+C01_N1     ON CPU                                 18        100
+C01_N8     resmgr:cpu quantum                    244       77.2
+C01_N8     ON CPU                                 72       22.8
+
+3 rows selected.
+
+-- Lectura: AAS por encima de CPU_COUNT = cola. «resmgr:cpu quantum» es la espera de turno de CPU que
+-- impone el gestor de recursos (en Oracle Free, el límite de 2 CPU): el trabajo no va más rápido, hace cola.

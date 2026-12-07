@@ -2,35 +2,23 @@ He leído la política de uso de IA de la asignatura.
 
 # Declaración de uso de IA · Lab 7 · E088
 
-<!--
-CÓMO SE RELLENA (léelo y borra este comentario si quieres; el script de evaluación lo ignora)
-- La PRIMERA línea es obligatoria y no se toca: «He leído la política de uso de IA de la asignatura.»
-- Copia este archivo como docs/bitacora/lab7-ia.md (junto a lab7-respuestas.md) y pon tu código en el título.
-  Cada laboratorio tiene el suyo: el del Lab 6 (lab6-ia.md) no se toca.
-- Si NO has usado IA: deja solo la línea «No he usado IA.» y borra la entrada de ejemplo.
-- Si la has usado: borra la línea «No he usado IA.» y escribe UNA entrada por cada uso, con los 7 campos.
-  Un campo vacío es una entrada incompleta (D3: −0,5 por entrada).
-- Preguntar a la IA como tutor o corregir la ortografía de un texto propio está permitido: decláralo también.
-  Si no copiaste código, escribe «no aplica» en «Código recibido» y en «Evidencia de ejecución» (no cuentan como vacíos).
-  Los demás campos son siempre obligatorios.
-- Una entrada con TODOS los campos vacíos (la de ejemplo sin tocar) no cuenta: se ignora.
-- El código copiado de una IA puntúa si lo EJECUTAS en tu contenedor, lo EXPLICAS con tus palabras,
-  dices para qué lo usaste y adjuntas aquí el código y el prompt LITERAL.
--->
-
-No he usado IA.
-
 ## Entrada 1
-- **Herramienta:** 
+- **Herramienta:** Asistente IA (tutoría técnica en consola)
 - **Prompt (literal, copiado tal cual):**
-```text
-
-```
+Revisar las salidas de los incidentes INC-605, INC-608 e INC-611 y demás evidencias del Laboratorio 7 (E088) para responder las preguntas y dar formato a docs/bitacora/lab7-respuestas.md y docs/bitacora/lab7-ia.md.
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
-```sql
-
-```
-- **Dónde lo usé (parte, script o pregunta):** 
-- **Propósito (para qué lo necesitaba):** 
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** 
-- **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** 
+DBMS_STATS.SET_TABLE_PREFS('T6', 'PEDIDO', 'METHOD_OPT', 'FOR ALL COLUMNS SIZE AUTO');
+DBMS_STATS.GATHER_TABLE_STATS('T6', 'PEDIDO', cascade => TRUE);
+SELECT DBMS_STATS.CREATE_EXTENDED_STATS('T6', 'CLIENTE', '(CIUDAD, COMUNIDAD)') FROM dual;
+DBMS_STATS.GATHER_TABLE_STATS('T6', 'CLIENTE', method_opt => 'FOR ALL COLUMNS SIZE 1 FOR COLUMNS SIZE 1 (CIUDAD, COMUNIDAD)', no_invalidate => FALSE);
+- **Dónde lo usé (parte, script o pregunta):** Partes B a H (incluyendo INC-605, INC-608 e INC-611) y redacción/formato de docs/bitacora/lab7-respuestas.md y docs/bitacora/lab7-ia.md.
+- **Propósito (para qué lo necesitaba):** Enviar los ficheros/salidas .txt de los incidentes y evidencias para contrastar datos, redactar las respuestas de la bitácora y dar formato a lab7-ia.md y lab7-respuestas.md.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):**
+  - `DBMS_STATS.SET_TABLE_PREFS('T6', 'PEDIDO', 'METHOD_OPT', 'FOR ALL COLUMNS SIZE AUTO');`: configura la preferencia para que futuras recogidas de estadísticas en `T6.PEDIDO` conserven histogramas automáticamente.
+  - `DBMS_STATS.GATHER_TABLE_STATS('T6', 'PEDIDO', cascade => TRUE);`: recoge estadísticas de `T6.PEDIDO` y propaga el análisis a sus índices asociados.
+  - `SELECT DBMS_STATS.CREATE_EXTENDED_STATS('T6', 'CLIENTE', '(CIUDAD, COMUNIDAD)') FROM dual;`: crea una extensión estadística sobre el par de columnas `(CIUDAD, COMUNIDAD)` en `T6.CLIENTE` para modelar su correlación.
+  - `DBMS_STATS.GATHER_TABLE_STATS('T6', 'CLIENTE', method_opt => 'FOR ALL COLUMNS SIZE 1 FOR COLUMNS SIZE 1 (CIUDAD, COMUNIDAD)', no_invalidate => FALSE);`: recoge estadísticas de `T6.CLIENTE` incluyendo la extensión `(CIUDAD, COMUNIDAD)` e invalida cursores dependientes (`no_invalidate => FALSE`).
+- **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):**
+  - docs/bitacora/lab7/evidencia/incidentes/20261207T043134Z_INC-605_verificar.txt
+  - docs/bitacora/lab7/evidencia/incidentes/20261207T043245Z_INC-608_verificar.txt
+  - docs/bitacora/lab7/evidencia/incidentes/20261207T043659Z_INC-611_verificar.txt

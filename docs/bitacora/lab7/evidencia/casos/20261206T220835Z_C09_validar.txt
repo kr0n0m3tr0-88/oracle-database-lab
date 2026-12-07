@@ -1,0 +1,15 @@
+== EVIDENCIA alumno=E088 hora=2026-12-06T22:08:35Z origen=t6/C09_validar
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-12-06T18:04:40 scn=8422503
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF FEEDBACK OFF
+
+RESULTADO
+--------------------------------------------------------------------------------------------------------------
+OK    2 · clave primaria: INDEX UNIQUE SCAN
+OK    5 · COUNT(*): INDEX FAST FULL SCAN
+OK    6 · segunda columna del índice: INDEX SKIP SCAN
+OK    7 · el 80 % de las filas: TABLE ACCESS FULL

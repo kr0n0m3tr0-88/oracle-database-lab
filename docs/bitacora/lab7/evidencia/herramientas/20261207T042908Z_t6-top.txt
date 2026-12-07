@@ -1,0 +1,17 @@
+== EVIDENCIA alumno=E088 hora=2026-12-07T04:29:08Z origen=t6/top
+== EVIDENCIA contenedor=299d6830019c dbid=1509902213 arranque=2026-12-06T18:04:40 scn=8484895
+== Top 10 sentencias por elapsed (filtro: CESTA) ==
+
+SQL_ID         PLAN_HASH       EJEC SEG_TOTAL    MS_EJEC  GETS_EJEC FILAS_EJEC TEXTO
+------------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------------------
+73kjrbnz7u8ty   70441968          1       0.3      281.0       1730          1 SELECT table_name, num_rows, blocks, avg_r
+1thgf9xmj6s38 3457309099          1       0.2      172.4        179          3 SELECT column_name, num_distinct, num_null
+atwxbamz03f81 3277087581          1       0.2      159.5      14125     238000 INSERT INTO t6.cesta SELECT id_pedido, id_
+3kbqf7uwv6q4m  542565500          1       0.1      144.6        180          1 SELECT m.inserts, m.updates, m.deletes, m.
+fdhxc8s6q7094 2772717022          1       0.0       44.6         29          0 SELECT 1 FROM DBA_TABLES WHERE OWNER = 'T6
+b5jjfvkwwqwgk 2024581042          1       0.0       30.0        111          2 SELECT TO_CHAR(stats_update_time, 'YYYY-MM
+67r01dkbrrqy4 4125895771          1       0.0       27.5         78          0 SELECT table_name, num_rows, blocks, last_
+dpy5t8r6wxzj6 2623540522          1       0.0       17.2       3338          3 SELECT 'PUBLISH' AS preferencia, DBMS_STAT
+3ny9n05chhg9h 2523630841          1       0.0       16.3        185          0 SELECT extension_name, extension, creator
+1dj9pc81zqqrz 3929751783          1       0.0       15.8         19          0 SELECT /*+ NO_STATEMENT_QUEUING RESULT_CAC
+-- Siguiente paso: «t6 plan SQL_ID» para ver el plan real de la que más pesa.
